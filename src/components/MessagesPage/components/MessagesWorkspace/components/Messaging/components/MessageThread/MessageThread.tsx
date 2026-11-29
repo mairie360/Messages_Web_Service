@@ -107,7 +107,7 @@ export const MessageThread = React.forwardRef<HTMLDivElement, MessageThreadProps
     // The tags are rendered in the message content by the page; one listener here opens the card of any of them.
     <div
       ref={setRegion}
-      className="min-h-[340px] flex-1 space-y-5 overflow-y-auto bg-[var(--mairie-surface)] px-4 py-5 sm:px-5"
+      className="flex min-h-[340px] flex-1 flex-col space-y-5 overflow-y-auto bg-[var(--mairie-surface)] px-4 py-5 sm:px-5"
       onClick={onMentionPersonClick ? (event) => {
         const tag = (event.target as Element).closest?.('[data-mention-person]');
         if (!(tag instanceof HTMLElement) || !region.current?.contains(tag)) return;
@@ -118,7 +118,10 @@ export const MessageThread = React.forwardRef<HTMLDivElement, MessageThreadProps
         ? <ThreadPlaceholder>{emptyStateLabel ?? defaultThreadState(conversationCount)}</ThreadPlaceholder>
         : messages.length === 0 && pendingMessages.length === 0
           ? <ThreadPlaceholder><DataState state="empty" size="s" title="Aucun message pour l’instant" /></ThreadPlaceholder>
-          : messages.map((message, index) => (
+          : [
+            // MAIR-1253 (29/11 pass): a short thread sits at the bottom, next to the composer, like the artifact.
+            <div key="thread-bottom-spacer" aria-hidden="true" data-thread-spacer className="mt-auto" />,
+            ...messages.map((message, index) => (
             <React.Fragment key={message.id}>
               {message.dayLabel && message.dayLabel !== messages[index - 1]?.dayLabel && <DaySeparator label={message.dayLabel} />}
               {tracking.separatorBeforeId === String(message.id) && <NewMessagesSeparator />}
@@ -144,7 +147,7 @@ export const MessageThread = React.forwardRef<HTMLDivElement, MessageThreadProps
                 onToggleReaction={onToggleReaction}
               />}
             </React.Fragment>
-          ))}
+          ))]}
       {hasConversation && pendingMessages.map((message) => (
         <MessagingMessageBubble
           key={message.id}

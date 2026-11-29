@@ -177,7 +177,7 @@ export const MessagingMessageBubble = ({
           data-direction={outgoing ? 'outgoing' : 'incoming'}
           data-send-status={message.sendStatus}
           className={joinClasses(
-            'max-w-[min(560px,82%)] rounded-md px-4 py-3 text-sm leading-5 shadow-[var(--mairie-shadow)] motion-safe:transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mairie-accent)]',
+            /* MAIR-1253 (29/11 pass): 558 px of text + 2 × 16 px padding. */ 'max-w-[min(590px,82%)] rounded-md px-4 py-3 text-sm leading-5 shadow-[var(--mairie-shadow)] motion-safe:transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mairie-accent)]',
             // MAIR-1162: dimmed while sending, dashed error border when the send failed.
             message.sendStatus === 'sending' && 'opacity-60',
             message.sendStatus === 'failed' && '!border-dashed !border-[var(--mairie-error-text)]',
