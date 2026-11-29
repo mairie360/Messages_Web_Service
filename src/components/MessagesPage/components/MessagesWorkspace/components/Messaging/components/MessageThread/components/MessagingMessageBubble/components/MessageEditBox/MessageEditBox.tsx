@@ -86,7 +86,7 @@ export const MessageEditBox = ({
   const trigger = (value: '@' | '#') => { setText(appendTagTrigger(text, value)); fieldRef.current?.focus(); };
 
   return (
-    <div data-message-edit="" className="flex w-full max-w-[min(560px,82%)] flex-col gap-2 self-end">
+    <div data-message-edit="" className="flex w-full max-w-[min(590px,82%)] flex-col gap-2 self-end">
       <div className="relative">
         <TextArea
           ref={fieldRef}
